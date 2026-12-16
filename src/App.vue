@@ -1,11 +1,15 @@
+<script setup lang="ts">
+
+</script>
+
 <script setup>
 
 </script>
 
 <template>
     <nav>
-        <RouterLink to="/grocery/create">Create</RouterLink>
-        <RouterLink to="/grocery/">Overview</RouterLink>
+        <RouterLink :to="{name: 'groceries.create'}">Create</RouterLink>
+        <RouterLink :to="{name: 'groceries.overview'}">Overview</RouterLink>
     </nav>
     <h1>Boodschappenlijst</h1>
     <main>

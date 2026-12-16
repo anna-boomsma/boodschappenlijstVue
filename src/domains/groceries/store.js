@@ -12,9 +12,11 @@ const groceries = ref([
 
 // Getters
 export const getAllGroceries = computed(() => groceries.value);
-export function getGroceryById(productId) {
-  return groceries.value.find((grocery) => grocery.id === productId);
-}
+export const getGroceryById = (productId) => {
+  return computed(() =>
+    groceries.value.find((grocery) => grocery.id === productId),
+  );
+};
 
 // Actions
 export const addGrocery = (grocery) =>

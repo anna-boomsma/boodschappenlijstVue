@@ -12,7 +12,7 @@
 </script>
 <template>
     <h1>Edit</h1>
-    <GroceryForm :grocery="product" @submit="(changedGrocery) => updateGrocery(changedGrocery)" />
+    <GroceryForm :grocery="product" @submit="updateGrocery" />
 </template>
 
 <style></style>

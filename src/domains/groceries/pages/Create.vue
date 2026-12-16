@@ -7,7 +7,7 @@ const grocery = {name: '', price: 0, quantity: 0};
 </script>
 <template>
 <h2>Create</h2>
-<GroceryForm :grocery="grocery" @submit="(newGrocery) => addGrocery(newGrocery)" />
+<GroceryForm :grocery="grocery" @submit="addGrocery" />
 </template>
 
 <style></style>

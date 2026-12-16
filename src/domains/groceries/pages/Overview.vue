@@ -6,7 +6,7 @@
 
 <template>
     <h2>Overview</h2>
-    <GroceriesTable v-model="getAllGroceries"/>
+    <GroceriesTable :products="getAllGroceries"/>
 </template>
 
 <style></style>

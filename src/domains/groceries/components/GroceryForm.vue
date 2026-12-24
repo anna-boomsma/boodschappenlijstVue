@@ -9,7 +9,7 @@ const copyGrocery = ref({...props.grocery})
 const emit = defineEmits(['submit'])
 
 function handleSubmit() {
-  emit('submit', {...copyGrocery.value});
+  emit('submit', copyGrocery.value);
   copyGrocery.value = {};
 }
     

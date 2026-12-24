@@ -4,31 +4,32 @@ import {ref, computed} from 'vue';
 import { removeGrocery } from '../store';
 
 const tableNames = ref(['Product', 'Prijs', 'Hoeveelheid', 'Subtotaal', 'Edit', 'Delete'])
-const products = defineModel();
+const props = defineProps({
+    products: Array,
+});
 
 function toCurency (number){
     return (number).toLocaleString('nl-NL', { style: 'currency', currency: 'EUR' })
 }
 
 const totalPrice = computed(() => {
-    return products.value.reduce((total, product) => total + product.price * product.quantity, 0);
+    return props.products.reduce((total, product) => total + product.price * product.quantity, 0);
 })
 
 </script>
 
 <template>
-    
     <table id="table">
         <tr>
             <th v-for="(name, index) in tableNames" :key="index">{{name}}</th>
         </tr>
-        <tr v-for="(product, index) in products" :key="index">
+        <tr v-for="(product, index) in props.products" :key="index">
             <td>{{ product.name }}</td>
             <td class="productPrice">{{ toCurency(product.price) }}</td>
             <td><input v-model.number="product.quantity" type="number" class="productQuantity"></td>
             <td class="productTotalCost">{{ toCurency(product.price * product.quantity) }}</td>
             <td>
-                <RouterLink :to="{ name: 'edit-grocery', params: { id: product.id } }">
+                <RouterLink :to="{ name: 'groceries.edit', params: { id: product.id } }">
                     Edit
                 </RouterLink>
             </td>
